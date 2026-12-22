@@ -1,689 +1,126 @@
+
 <!DOCTYPE html>
-<html lang="ru" class="no-js">
+<html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>mom dragons — семейный сайт</title>
-  <meta name="description" content="Семейный сайт mom dragons: мама, сын, любимые кадры, видео и контакты. Мама — дракон, семья — её крылья.">
-  <meta name="theme-color" content="#f5efe4">
-  <meta property="og:title" content="mom dragons — семейный сайт">
-  <meta property="og:description" content="Мама — дракон. Семья — её крылья. Любимые кадры, мамино творчество и маленький семейный бренд mom dragons.">
-  <meta property="og:type" content="website">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
-  <script src="script.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>В разработке</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #08090d;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    overflow: hidden;
+}
+
+.background {
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: #5865f2;
+    filter: blur(180px);
+    opacity: 0.13;
+    border-radius: 50%;
+}
+
+.content {
+    position: relative;
+    text-align: center;
+    padding: 30px;
+    animation: appear 1s ease;
+}
+
+.indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 15px;
+    border: 1px solid #ffffff15;
+    background: #ffffff08;
+    border-radius: 30px;
+    color: #a5a9bd;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    background: #858fff;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #858fff;
+}
+
+h1 {
+    font-size: clamp(36px, 7vw, 64px);
+    font-weight: 650;
+    letter-spacing: -2.5px;
+    margin-bottom: 18px;
+}
+
+h1 span {
+    color: #858fff;
+}
+
+p {
+    color: #777b8d;
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 380px;
+    margin: auto;
+}
+
+.footer {
+    position: fixed;
+    bottom: 30px;
+    color: #444755;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Перейти к содержанию</a>
 
-  <!-- SVG-спрайт -->
-  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-    <defs>
-      <symbol id="icon-arrow" viewBox="0 0 24 24">
-        <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      </symbol>
-      <symbol id="icon-arrow-down" viewBox="0 0 24 24">
-        <path d="M12 4v16m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      </symbol>
-      <symbol id="icon-send" viewBox="0 0 24 24">
-        <path d="m22 2-7 20-4-9-9-4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M22 2 11 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </symbol>
-      <symbol id="icon-tiktok" viewBox="0 0 24 24">
-        <path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="currentColor"/>
-      </symbol>
-      <symbol id="icon-youtube" viewBox="0 0 24 24">
-        <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" fill="currentColor"/>
-      </symbol>
-      <symbol id="icon-play" viewBox="0 0 24 24">
-        <path d="M8 5.4v13.2L19.4 12 8 5.4Z" fill="currentColor"/>
-      </symbol>
-      <symbol id="icon-sparkle" viewBox="0 0 24 24">
-        <path d="M12 0c1.1 8 4.4 11.1 12 12-7.6.9-10.9 4-12 12-1.1-8-4.4-11.1-12-12C7.6 11.1 10.9 8 12 0Z" fill="currentColor"/>
-      </symbol>
-      <symbol id="icon-heart" viewBox="0 0 24 24">
-        <path d="M12 20.5S3.5 15.6 3.5 9.4A4.9 4.9 0 0 1 12 6.3a4.9 4.9 0 0 1 8.5 3.1c0 6.2-8.5 11.1-8.5 11.1Z" fill="currentColor"/>
-      </symbol>
-      <symbol id="icon-copy" viewBox="0 0 24 24">
-        <rect x="8.5" y="8.5" width="11" height="11" rx="2.4" fill="none" stroke="currentColor" stroke-width="2"/>
-        <path d="M15.5 5.5v-.4a2 2 0 0 0-2-2H6a2.5 2.5 0 0 0-2.5 2.5V13a2 2 0 0 0 2 2h.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      </symbol>
-      <symbol id="icon-check" viewBox="0 0 24 24">
-        <path d="m4.5 12.5 5 5 10-11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      </symbol>
-      <symbol id="icon-close" viewBox="0 0 24 24">
-        <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-      </symbol>
-      <symbol id="icon-chevron-left" viewBox="0 0 24 24">
-        <path d="m14.5 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      </symbol>
-      <symbol id="icon-chevron-right" viewBox="0 0 24 24">
-        <path d="m9.5 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      </symbol>
-      <symbol id="icon-zoom" viewBox="0 0 24 24">
-        <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>
-        <path d="m15.5 15.5 5 5M10.5 8v5M8 10.5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      </symbol>
+<div class="background"></div>
 
-      <!-- Мини-дракон для логотипа -->
-      <symbol id="icon-dragon" viewBox="0 0 64 64">
-        <circle cx="32" cy="32" r="32" fill="#ffc83d"/>
-        <path d="M20 30c-5-6-10-7-13-3 6 1 8 4 9 8 2-2 5-1 7 1zM44 30c5-6 10-7 13-3-6 1-8 4-9 8-2-2-5-1-7 1z" fill="#ff6a45" stroke="#16130f" stroke-width="2.6" stroke-linejoin="round"/>
-        <path d="M24 18c-3-4-4-7-3-10 4 3 6 6 7 10zM40 18c3-4 4-7 3-10-4 3-6 6-7 10z" fill="#fffaf1" stroke="#16130f" stroke-width="2.6" stroke-linejoin="round"/>
-        <path d="M32 15c10 0 16 7 15 18-1 11-7 17-15 17s-14-6-15-17c-1-11 5-18 15-18z" fill="#fffaf1" stroke="#16130f" stroke-width="3"/>
-        <circle cx="25.5" cy="31" r="2.5" fill="#16130f"/>
-        <circle cx="38.5" cy="31" r="2.5" fill="#16130f"/>
-        <path d="M28 39c2.5 2.2 5.5 2.2 8 0" fill="none" stroke="#16130f" stroke-width="2.6" stroke-linecap="round"/>
-        <circle cx="21" cy="37.5" r="2.3" fill="#ff6a45" opacity=".75"/>
-        <circle cx="43" cy="37.5" r="2.3" fill="#ff6a45" opacity=".75"/>
-      </symbol>
-
-      <!-- Большой дракон-талисман -->
-      <symbol id="dragon-mascot" viewBox="0 0 420 430">
-        <!-- пламя -->
-        <path d="M210 16c9 26 36 38 28 78-6-16-18-24-25-28 2 16-8 28-19 34-17-16-21-38-9-58 8 10 17-2 25-26Z" fill="#ff6a45" stroke="#16130f" stroke-width="8" stroke-linejoin="round"/>
-        <!-- крылья -->
-        <g fill="#ff7a45" stroke="#16130f" stroke-width="9" stroke-linejoin="round">
-          <path d="M170 268c-30-32-76-68-130-80 12 26 10 48-4 64 28 2 46 16 48 36 24-6 48 6 56 28 8-18 18-34 30-48Z"/>
-          <path d="M250 268c30-32 76-68 130-80-12 26-10 48 4 64-28 2-46 16-48 36-24-6-48 6-56 28-8-18-18-34-30-48Z"/>
-        </g>
-        <g fill="none" stroke="#16130f" stroke-width="7" stroke-linecap="round">
-          <path d="M170 268c-34-26-72-48-108-58M84 288c16-16 34-24 54-22M140 316c0-18 6-32 16-42"/>
-          <path d="M250 268c34-26 72-48 108-58M336 288c-16-16-34-24-54-22M280 316c0-18-6-32-16-42"/>
-        </g>
-        <!-- тело -->
-        <path d="M164 316c-4 32-2 62 8 88h76c10-26 12-56 8-88Z" fill="#ffc83d" stroke="#16130f" stroke-width="9" stroke-linejoin="round"/>
-        <ellipse cx="210" cy="370" rx="31" ry="28" fill="#fffaf1" stroke="#16130f" stroke-width="7"/>
-        <path d="M210 384c-8-10-22-7-19 6 3 10 19 18 19 18s16-8 19-18c3-13-11-16-19-6Z" fill="#ff6a45" stroke="#16130f" stroke-width="5" stroke-linejoin="round"/>
-        <!-- рога -->
-        <g fill="#fffaf1" stroke="#16130f" stroke-width="9" stroke-linejoin="round">
-          <path d="M152 140c-18-28-22-58-10-90 22 20 38 44 42 74Z"/>
-          <path d="M268 140c18-28 22-58 10-90-22 20-38 44-42 74Z"/>
-        </g>
-        <g fill="none" stroke="#ff6a45" stroke-width="6" stroke-linecap="round">
-          <path d="M150 120c-6-20-6-38-2-52M270 120c6-20 6-38 2-52"/>
-        </g>
-        <!-- голова -->
-        <path d="M210 100c74 0 116 48 114 114-2 70-44 118-114 118s-112-48-114-118c-2-66 40-114 114-114Z" fill="#ffc83d" stroke="#16130f" stroke-width="9"/>
-        <!-- брови -->
-        <g fill="none" stroke="#16130f" stroke-width="7" stroke-linecap="round">
-          <path d="M144 177c13-9 29-9 42 0M234 177c13-9 29-9 42 0"/>
-        </g>
-        <!-- глаза -->
-        <g>
-          <circle cx="166" cy="211" r="29" fill="#fffaf1" stroke="#16130f" stroke-width="8"/>
-          <circle cx="173" cy="215" r="13" fill="#16130f"/>
-          <circle cx="168" cy="209" r="4.5" fill="#fffaf1"/>
-          <circle cx="254" cy="211" r="29" fill="#fffaf1" stroke="#16130f" stroke-width="8"/>
-          <circle cx="247" cy="215" r="13" fill="#16130f"/>
-          <circle cx="242" cy="209" r="4.5" fill="#fffaf1"/>
-        </g>
-        <!-- щёки -->
-        <circle cx="133" cy="268" r="15" fill="#ff6a45" opacity=".6"/>
-        <circle cx="287" cy="268" r="15" fill="#ff6a45" opacity=".6"/>
-        <!-- морда -->
-        <ellipse cx="210" cy="272" rx="78" ry="46" fill="#ffe29a" stroke="#16130f" stroke-width="8"/>
-        <ellipse cx="188" cy="262" rx="7" ry="5" fill="#16130f"/>
-        <ellipse cx="232" cy="262" rx="7" ry="5" fill="#16130f"/>
-        <path d="M180 288c16 16 44 16 60 0" fill="none" stroke="#16130f" stroke-width="8" stroke-linecap="round"/>
-      </symbol>
-    </defs>
-  </svg>
-
-  <!-- Шапка -->
-  <header class="site-header" id="top">
-    <div class="container site-header__inner">
-      <a class="logo" href="#top" aria-label="mom dragons — наверх">
-        <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="44" height="44"><use href="#icon-dragon"/></svg></span>
-        <span class="logo__text">mom <em>dragons</em></span>
-      </a>
-
-      <nav class="nav" aria-label="Основная навигация">
-        <a class="nav__link" href="#family">Семья</a>
-        <a class="nav__link" href="#gallery">Кадры</a>
-        <a class="nav__link" href="#video">Видео</a>
-        <a class="nav__link" href="#brand">Mom Dragons</a>
-        <a class="nav__link" href="#contact">Контакты</a>
-      </nav>
-
-      <div class="site-header__actions">
-        <a class="btn btn--dark btn--small site-header__cta" href="https://t.me/archiyoun" target="_blank" rel="noopener noreferrer">
-          <svg width="18" height="18" aria-hidden="true"><use href="#icon-send"/></svg>
-          <span>Написать</span>
-        </a>
-        <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Мобильное меню -->
-  <div class="mobile-menu" id="mobileMenu" aria-hidden="true" inert>
-    <nav class="mobile-menu__nav" aria-label="Мобильная навигация">
-      <a class="mobile-menu__link" href="#family"><span>01</span> Семья</a>
-      <a class="mobile-menu__link" href="#gallery"><span>02</span> Кадры</a>
-      <a class="mobile-menu__link" href="#video"><span>03</span> Видео</a>
-      <a class="mobile-menu__link" href="#brand"><span>04</span> Mom Dragons</a>
-      <a class="mobile-menu__link" href="#contact"><span>05</span> Контакты</a>
-    </nav>
-    <div class="mobile-menu__footer">
-      <p>Пишите в Telegram</p>
-      <a class="btn btn--dark" href="https://t.me/archiyoun" target="_blank" rel="noopener noreferrer">
-        <svg width="18" height="18" aria-hidden="true"><use href="#icon-send"/></svg>
-        @archiyoun
-      </a>
-    </div>
-  </div>
-
-  <main id="main">
-    <!-- Hero -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__bg" aria-hidden="true">
-        <span class="hero__ring"></span>
-        <span class="hero__dots"></span>
-      </div>
-
-      <div class="container hero__grid">
-        <div class="hero__copy">
-          <p class="eyebrow hero__eyebrow"><span class="eyebrow__dot"></span> Семейный сайт · mom dragons</p>
-          <h1 class="hero__title" id="hero-title">
-            Мама — <span class="hero__accent">дракон.</span><br>
-            Семья — её <span class="hero__underlined">крылья<svg class="hero__underline" viewBox="0 0 240 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13C44 4 120 3 236 8" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M22 17c52-5 108-5 164-4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".55"/></svg></span>.
-          </h1>
-          <p class="hero__lead">Здесь живут наши любимые кадры, мамино творчество и маленький семейный бренд <strong>mom dragons</strong> — про смелость, тепло и огонь, который мы бережём друг в друге.</p>
-
-          <div class="hero__actions">
-            <a class="btn btn--dark btn--big" href="#gallery">
-              Смотреть кадры
-              <svg width="20" height="20" aria-hidden="true"><use href="#icon-arrow-down"/></svg>
-            </a>
-            <a class="link-arrow" href="#family">
-              Познакомиться
-              <span class="link-arrow__icon" aria-hidden="true"><svg width="18" height="18"><use href="#icon-arrow"/></svg></span>
-            </a>
-          </div>
-
-          <ul class="hero__facts" aria-label="Наша семья в цифрах">
-            <li><strong>2</strong><span>сердца в кадре</span></li>
-            <li><strong>5</strong><span>любимых кадров</span></li>
-            <li><strong>1</strong><span>маленькая стая</span></li>
-          </ul>
-        </div>
-
-        <div class="hero__art" aria-label="Семейный коллаж из фотографий">
-          <span class="hero__blob" aria-hidden="true"></span>
-          <span class="hero__sun-disc" aria-hidden="true"></span>
-
-          <p class="hero__note" aria-hidden="true">наша маленькая стая
-            <svg class="hero__doodle" viewBox="0 0 90 54" aria-hidden="true"><path d="M6 6c24 2 46 10 58 26 4 5 6 10 6 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="m61 41 9 9 7-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </p>
-
-          <figure class="polaroid polaroid--mom">
-            <img src="assets/images/mom-tree.webp" width="430" height="619" alt="Мама в чёрном платье у новогодней ёлки" fetchpriority="high">
-            <figcaption>мама <span aria-hidden="true">·</span> дракон</figcaption>
-          </figure>
-
-          <figure class="polaroid polaroid--son">
-            <img src="assets/images/son.webp" width="416" height="493" alt="Сын с разноцветным аквагримом на синем и жёлтом фоне" fetchpriority="high">
-            <figcaption>юный дракон</figcaption>
-          </figure>
-
-          <figure class="hero__round-photo">
-            <img src="assets/images/mom-blue.webp" width="289" height="294" alt="Мама крупным планом на синем фоне" fetchpriority="high">
-          </figure>
-
-          <div class="hero__stamp" aria-hidden="true">
-            <svg viewBox="0 0 150 150" class="hero__stamp-svg">
-              <defs>
-                <path id="stampCircle" d="M75,75 m-54,0 a54,54 0 1,1 108,0 a54,54 0 1,1 -108,0"/>
-              </defs>
-              <circle cx="75" cy="75" r="74" fill="#16130f"/>
-              <circle cx="75" cy="75" r="40" fill="#ffc83d"/>
-              <use href="#icon-dragon" x="47" y="47" width="56" height="56"/>
-              <text class="hero__stamp-text"><textPath href="#stampCircle" startOffset="0">СЕМЬЯ • ТЕПЛО • ТВОРЧЕСТВО • MOM DRAGONS • </textPath></text>
-            </svg>
-          </div>
-
-          <svg class="hero__spark hero__spark--one" width="34" height="34" aria-hidden="true"><use href="#icon-sparkle"/></svg>
-          <svg class="hero__spark hero__spark--two" width="22" height="22" aria-hidden="true"><use href="#icon-sparkle"/></svg>
-          <svg class="hero__spark hero__spark--three" width="26" height="26" aria-hidden="true"><use href="#icon-sparkle"/></svg>
-        </div>
-      </div>
-    </section>
-
-    <!-- Бегущая строка -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <div class="marquee__group">
-          <span>Семья</span><span class="marquee__star">✦</span>
-          <span>Тепло</span><span class="marquee__star">✦</span>
-          <span>Творчество</span><span class="marquee__star">✦</span>
-          <span class="marquee__accent">mom dragons</span><span class="marquee__star">✦</span>
-          <span>Смелость</span><span class="marquee__star">✦</span>
-          <span>Любовь</span><span class="marquee__star">✦</span>
-        </div>
-        <div class="marquee__group">
-          <span>Семья</span><span class="marquee__star">✦</span>
-          <span>Тепло</span><span class="marquee__star">✦</span>
-          <span>Творчество</span><span class="marquee__star">✦</span>
-          <span class="marquee__accent">mom dragons</span><span class="marquee__star">✦</span>
-          <span>Смелость</span><span class="marquee__star">✦</span>
-          <span>Любовь</span><span class="marquee__star">✦</span>
-        </div>
-      </div>
+<main class="content">
+    <div class="indicator">
+        <span class="dot"></span>
+        Работаем над проектом
     </div>
 
-    <!-- Семья -->
-    <section class="section family" id="family" aria-labelledby="family-title">
-      <div class="container">
-        <header class="section-head" data-reveal>
-          <p class="eyebrow"><span class="eyebrow__num">01</span> Наша семья</p>
-          <div class="section-head__row">
-            <h2 class="section-title" id="family-title">Два дракона,<br>одна стая.</h2>
-            <p class="section-head__lead">Мы не снимаем идеальную картинку. Мы просто живём, смеёмся, придумываем и иногда удивляемся так, что это хочется сохранить.</p>
-          </div>
-        </header>
+    <h1>Скоро <span>здесь</span> будет кое-что интересное.</h1>
 
-        <div class="family__grid">
-          <article class="family-card family-card--mom" data-reveal>
-            <div class="family-card__photo">
-              <img src="assets/images/mom-tree.webp" width="430" height="619" alt="Мама в чёрном платье у новогодней ёлки" loading="lazy">
-              <span class="family-card__chip">мама</span>
-            </div>
-            <div class="family-card__body">
-              <p class="family-card__kicker">Главный дракон</p>
-              <h3 class="family-card__name">Мама</h3>
-              <p class="family-card__text">Зажигает в кадре и вне его: снимает видео, делится настроением и умеет превратить обычный день в маленькое событие. Если в доме становится теплее — это её крылья.</p>
-              <ul class="family-card__tags" aria-label="Про маму">
-                <li>TikTok</li>
-                <li>вдохновение</li>
-                <li>огонь</li>
-              </ul>
-              <div class="family-card__links">
-                <a href="https://www.tiktok.com/@daniiella5" target="_blank" rel="noopener noreferrer">
-                  <svg width="18" height="18" aria-hidden="true"><use href="#icon-tiktok"/></svg>
-                  TikTok
-                  <svg class="family-card__link-arrow" width="18" height="18" aria-hidden="true"><use href="#icon-arrow"/></svg>
-                </a>
-                <a href="https://vk.ru/danusyaboiko" target="_blank" rel="noopener noreferrer">
-                  <span class="vk-glyph vk-glyph--small" aria-hidden="true">VK</span>
-                  ВКонтакте
-                  <svg class="family-card__link-arrow" width="18" height="18" aria-hidden="true"><use href="#icon-arrow"/></svg>
-                </a>
-              </div>
-              <span class="family-card__watermark" aria-hidden="true">мама</span>
-            </div>
-          </article>
+    <p>
+        Мы активно работаем над проектом, чтобы сделать его
+        ещё лучше. Загляните сюда немного позже.
+    </p>
+</main>
 
-          <article class="family-card family-card--son" data-reveal style="--delay: 120ms">
-            <div class="family-card__body">
-              <p class="family-card__kicker">Младший дракон</p>
-              <h3 class="family-card__name">Сын</h3>
-              <p class="family-card__text">Главный герой семейных кадров и обладатель самой обаятельной улыбки. С ним даже обычный день становится приключением, а поводов для гордости — не сосчитать.</p>
-              <ul class="family-card__tags" aria-label="Про сына">
-                <li>юный дракон</li>
-                <li>энергия</li>
-                <li>улыбка</li>
-              </ul>
-            </div>
-            <div class="family-card__photo">
-              <img src="assets/images/son.webp" width="416" height="493" alt="Сын с разноцветным аквагримом на синем и жёлтом фоне" loading="lazy">
-              <span class="family-card__sticker">боевой раскрас</span>
-            </div>
-          </article>
-        </div>
+<div class="footer">© 2026 · ALL RIGHTS RESERVED</div>
 
-        <a class="video-link" href="https://youtu.be/yhfViOde1YM?si=dmmM4VB-Rc9RAEqK" target="_blank" rel="noopener noreferrer" data-reveal>
-          <span class="video-link__play" aria-hidden="true"><svg width="24" height="24"><use href="#icon-play"/></svg></span>
-          <span class="video-link__body">
-            <span class="video-link__label"><svg width="20" height="20" aria-hidden="true"><use href="#icon-youtube"/></svg> Семейное видео</span>
-            <span class="video-link__title">Смотреть на YouTube</span>
-          </span>
-          <span class="video-link__action" aria-hidden="true">
-            Открыть
-            <svg width="20" height="20"><use href="#icon-arrow"/></svg>
-          </span>
-        </a>
-
-        <p class="family__quote" data-reveal>
-          <svg width="22" height="22" aria-hidden="true"><use href="#icon-heart"/></svg>
-          Самое ценное — не кадры, а <span>люди, которые в них.</span>
-        </p>
-      </div>
-    </section>
-
-    <!-- Галерея -->
-    <section class="section gallery" id="gallery" aria-labelledby="gallery-title">
-      <div class="container">
-        <header class="gallery__head" data-reveal>
-          <div class="gallery__heading">
-            <p class="eyebrow"><span class="eyebrow__num">02</span> Наши кадры</p>
-            <h2 class="section-title" id="gallery-title">Моменты,<br>которые <span class="text-coral">остались</span>.</h2>
-          </div>
-          <div class="gallery__side">
-            <p class="section-head__lead">Пять кадров из нашей семейной хроники: один — с «боевым раскрасом», остальные — с мамой в её любимых образах. Нажмите на фото, чтобы рассмотреть.</p>
-            <div class="filters" role="group" aria-label="Фильтр фотографий">
-              <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Все <span>5</span></button>
-              <button class="filter" type="button" data-filter="mom" aria-pressed="false">Мама <span>4</span></button>
-              <button class="filter" type="button" data-filter="son" aria-pressed="false">Сын <span>1</span></button>
-              <button class="filter" type="button" data-filter="video" aria-pressed="false">Из видео <span>2</span></button>
-            </div>
-          </div>
-        </header>
-
-        <div class="gallery__grid" id="galleryGrid">
-          <button class="gallery__item gallery__item--1" type="button"
-            data-category="mom" data-video="false"
-            data-title="Мама у ёлки" data-sub="То самое праздничное настроение"
-            data-tag="мама" data-alt="Мама в чёрном платье у новогодней ёлки">
-            <img src="assets/images/mom-tree.webp" width="430" height="619" alt="Мама в чёрном платье у новогодней ёлки" loading="lazy">
-            <span class="gallery__overlay">
-              <span class="gallery__tag">мама</span>
-              <span class="gallery__caption"><strong>Мама у ёлки</strong><small>то самое праздничное настроение</small></span>
-              <span class="gallery__zoom" aria-hidden="true"><svg width="20" height="20"><use href="#icon-zoom"/></svg></span>
-            </span>
-          </button>
-
-          <button class="gallery__item gallery__item--2" type="button"
-            data-category="son" data-video="false"
-            data-title="Юный дракон" data-sub="Боевой раскрас и вау-улыбка"
-            data-tag="сын" data-alt="Сын с разноцветным аквагримом на синем и жёлтом фоне">
-            <img src="assets/images/son.webp" width="416" height="493" alt="Сын с разноцветным аквагримом на синем и жёлтом фоне" loading="lazy">
-            <span class="gallery__overlay">
-              <span class="gallery__tag">сын</span>
-              <span class="gallery__caption"><strong>Юный дракон</strong><small>боевой раскрас и вау-улыбка</small></span>
-              <span class="gallery__zoom" aria-hidden="true"><svg width="20" height="20"><use href="#icon-zoom"/></svg></span>
-            </span>
-          </button>
-
-          <button class="gallery__item gallery__item--3" type="button"
-            data-category="mom" data-video="false"
-            data-title="Мама в эфире" data-sub="Кадр, в котором всё ярко"
-            data-tag="мама" data-alt="Мама крупным планом на синем фоне">
-            <img src="assets/images/mom-blue.webp" width="289" height="294" alt="Мама крупным планом на синем фоне" loading="lazy">
-            <span class="gallery__overlay">
-              <span class="gallery__tag">мама</span>
-              <span class="gallery__caption"><strong>Мама в эфире</strong><small>кадр, в котором всё ярко</small></span>
-              <span class="gallery__zoom" aria-hidden="true"><svg width="20" height="20"><use href="#icon-zoom"/></svg></span>
-            </span>
-          </button>
-
-          <button class="gallery__item gallery__item--4" type="button"
-            data-category="mom" data-video="true"
-            data-title="Так, а что тут у нас?" data-sub="Кадр из видео"
-            data-tag="из видео" data-alt="Мама с удивлённым выражением лица — кадр из видео">
-            <img src="assets/images/mom-wow.webp" width="245" height="184" alt="Мама с удивлённым выражением лица — кадр из видео" loading="lazy">
-            <span class="gallery__overlay">
-              <span class="gallery__tag">из видео</span>
-              <span class="gallery__caption"><strong>Так, а что тут у нас?</strong><small>кадр из видео</small></span>
-              <span class="gallery__zoom" aria-hidden="true"><svg width="20" height="20"><use href="#icon-zoom"/></svg></span>
-            </span>
-          </button>
-
-          <button class="gallery__item gallery__item--5" type="button"
-            data-category="mom" data-video="true"
-            data-title="Взгляд, который говорит всё" data-sub="Ещё один кадр из видео"
-            data-tag="из видео" data-alt="Мама крупным планом с выразительным взглядом — кадр из видео">
-            <img src="assets/images/mom-look.webp" width="200" height="117" alt="Мама крупным планом с выразительным взглядом — кадр из видео" loading="lazy">
-            <span class="gallery__overlay">
-              <span class="gallery__tag">из видео</span>
-              <span class="gallery__caption"><strong>Взгляд, который говорит всё</strong><small>ещё один кадр из видео</small></span>
-              <span class="gallery__zoom" aria-hidden="true"><svg width="20" height="20"><use href="#icon-zoom"/></svg></span>
-            </span>
-          </button>
-        </div>
-        <p class="visually-hidden" id="galleryStatus" role="status" aria-live="polite"></p>
-      </div>
-    </section>
-
-    <!-- Видео -->
-    <section class="section videos" id="video" aria-labelledby="video-title">
-      <div class="container">
-        <header class="videos__head" data-reveal>
-          <div>
-            <p class="eyebrow eyebrow--light"><span class="eyebrow__num">03</span> Наши видео</p>
-            <h2 class="section-title videos__title" id="video-title">Жизнь в <span class="videos__accent">движении</span>.</h2>
-          </div>
-          <div class="videos__intro">
-            <p>Два коротких ролика из нашей семейной хроники: мама зажигает под музыку, а дома — свои героические будни. Включайте звук и улыбайтесь.</p>
-            <a class="link-arrow videos__yt-link" href="https://youtu.be/yhfViOde1YM?si=dmmM4VB-Rc9RAEqK" target="_blank" rel="noopener noreferrer">
-              Смотреть ещё на YouTube
-              <span class="link-arrow__icon" aria-hidden="true"><svg width="18" height="18"><use href="#icon-arrow"/></svg></span>
-            </a>
-          </div>
-        </header>
-
-        <div class="videos__grid">
-          <article class="video-card" data-reveal>
-            <div class="video-card__frame">
-              <video class="video-card__player" preload="metadata" playsinline width="576" height="1024" poster="assets/images/video-mom.webp" aria-label="Видео «Мама зажигает», длительность 22 секунды">
-                <source src="assets/videos/mom-mood.mp4" type="video/mp4">
-                Ваш браузер не поддерживает видео. <a href="assets/videos/mom-mood.mp4">Скачать ролик</a>.
-              </video>
-              <button class="video-card__overlay" type="button" aria-label="Смотреть видео «Мама зажигает»">
-                <span class="video-card__play" aria-hidden="true"><svg width="28" height="28"><use href="#icon-play"/></svg></span>
-                <span class="video-card__hint" aria-hidden="true">Смотреть</span>
-                <span class="video-card__duration" aria-hidden="true">0:22</span>
-              </button>
-            </div>
-            <div class="video-card__info">
-              <p class="video-card__label"><span>01</span> Настроение</p>
-              <h3 class="video-card__title">Мама зажигает</h3>
-              <p class="video-card__text">Музыка, движение и немного драконьего огня — прямо посреди кухни. Тот самый заряд бодрости, который хочется пересматривать.</p>
-              <p class="video-card__meta"><svg width="16" height="16" aria-hidden="true"><use href="#icon-play"/></svg> 0:22 · со звуком</p>
-            </div>
-          </article>
-
-          <article class="video-card" data-reveal style="--delay: 120ms">
-            <div class="video-card__frame">
-              <video class="video-card__player" preload="metadata" playsinline width="576" height="1024" poster="assets/images/video-budni.webp" aria-label="Видео «Большая уборка», длительность 24 секунды">
-                <source src="assets/videos/family-budni.mp4" type="video/mp4">
-                Ваш браузер не поддерживает видео. <a href="assets/videos/family-budni.mp4">Скачать ролик</a>.
-              </video>
-              <button class="video-card__overlay" type="button" aria-label="Смотреть видео «Большая уборка»">
-                <span class="video-card__play" aria-hidden="true"><svg width="28" height="28"><use href="#icon-play"/></svg></span>
-                <span class="video-card__hint" aria-hidden="true">Смотреть</span>
-                <span class="video-card__duration" aria-hidden="true">0:24</span>
-              </button>
-            </div>
-            <div class="video-card__info">
-              <p class="video-card__label"><span>02</span> Домашние будни</p>
-              <h3 class="video-card__title">Большая уборка</h3>
-              <p class="video-card__text">Маленький потоп, большая команда и море позитива. Семейные будни без фильтров и дублей — иногда смешнее любого сериала.</p>
-              <p class="video-card__meta"><svg width="16" height="16" aria-hidden="true"><use href="#icon-play"/></svg> 0:24 · со звуком</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Бренд -->
-    <section class="section brand" id="brand" aria-labelledby="brand-title">
-      <div class="container">
-        <div class="brand__top" data-reveal>
-          <p class="eyebrow eyebrow--light"><span class="eyebrow__num">04</span> Наш бренд</p>
-          <p class="brand__label">семейное дело с характером</p>
-        </div>
-
-        <p class="brand__wordmark" aria-label="mom dragons" data-reveal style="--delay: 100ms">
-          <span class="brand__word brand__word--mom" aria-hidden="true">mom</span>
-          <span class="brand__word brand__word--dragons" aria-hidden="true">dragons<span class="brand__dot">.</span></span>
-        </p>
-
-        <div class="brand__grid">
-          <div class="brand__main" data-reveal>
-            <h2 class="brand__title" id="brand-title">Маленький бренд.<br>Большое сердце.<br><span>И совсем немного огня.</span></h2>
-            <p class="brand__text">mom dragons — это наша семейная история, у которой есть имя и характер. Мы верим, что тепло — это сила, забота — это суперспособность, а быть собой — самое смелое, что можно сделать.</p>
-            <a class="btn btn--sun btn--big" href="#contact">
-              Написать нам
-              <svg width="20" height="20" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
-          </div>
-
-          <div class="brand__mascot-wrap" data-reveal style="--delay: 180ms">
-            <span class="brand__bubble">сделано с любовью<br>и драконьим огнём</span>
-            <svg class="brand__mascot" viewBox="0 0 420 430" role="img" aria-label="Улыбающийся дракончик — талисман mom dragons">
-              <use href="#dragon-mascot"/>
-            </svg>
-            <span class="brand__shadow" aria-hidden="true"></span>
-          </div>
-        </div>
-
-        <ul class="brand__pillars" aria-label="Наши принципы">
-          <li data-reveal>
-            <span class="brand__num">01</span>
-            <h3>Смелость</h3>
-            <p>Пробовать новое, показывать себя и не бояться быть яркими.</p>
-          </li>
-          <li data-reveal style="--delay: 100ms">
-            <span class="brand__num">02</span>
-            <h3>Забота</h3>
-            <p>Семья — это те, кто всегда прикрывает крылом. Даже когда штормит.</p>
-          </li>
-          <li data-reveal style="--delay: 200ms">
-            <span class="brand__num">03</span>
-            <h3>Творчество</h3>
-            <p>Превращать идеи и обычные дни в то, что хочется сохранить.</p>
-          </li>
-        </ul>
-      </div>
-      <span class="brand__decor brand__decor--ring" aria-hidden="true"></span>
-      <svg class="brand__decor brand__decor--spark" width="54" height="54" aria-hidden="true"><use href="#icon-sparkle"/></svg>
-    </section>
-
-    <!-- Контакты -->
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="container">
-        <header class="contact__head" data-reveal>
-          <p class="eyebrow"><span class="eyebrow__num">05</span> Контакты</p>
-          <h2 class="contact__title" id="contact-title">Давайте<br>знакомиться!</h2>
-          <p class="contact__lead">Хочется сказать «привет», обсудить идею или просто улыбнуться? Пишите — мы читаем всё и отвечаем с теплом.</p>
-        </header>
-
-        <div class="contact__grid">
-          <article class="contact-card" data-reveal>
-            <div class="contact-card__top">
-              <span class="contact-card__icon" aria-hidden="true"><svg width="24" height="24"><use href="#icon-send"/></svg></span>
-              <span class="contact-card__label">Самый быстрый способ</span>
-            </div>
-            <p class="contact-card__kicker">Telegram</p>
-            <a class="contact-card__handle" href="https://t.me/archiyoun" target="_blank" rel="noopener noreferrer">
-              @archiyoun
-              <svg width="36" height="36" aria-hidden="true"><use href="#icon-arrow"/></svg>
-            </a>
-            <p class="contact-card__text">Пишите в любое время. Можно просто «привет» — мы начинаем знакомство именно с него.</p>
-            <div class="contact-card__actions">
-              <a class="btn btn--sun" href="https://t.me/archiyoun" target="_blank" rel="noopener noreferrer">
-                Написать в Telegram
-                <svg width="20" height="20" aria-hidden="true"><use href="#icon-send"/></svg>
-              </a>
-              <button class="btn btn--outline-light" type="button" data-copy="@archiyoun" data-copy-label="Ник в Telegram">
-                <span class="btn__label">Копировать ник</span>
-                <svg class="btn__icon-copy" width="18" height="18" aria-hidden="true"><use href="#icon-copy"/></svg>
-              </button>
-            </div>
-            <span class="contact-card__at" aria-hidden="true">@</span>
-          </article>
-
-          <div class="contact__side">
-            <a class="social-card" href="https://www.tiktok.com/@daniiella5" target="_blank" rel="noopener noreferrer" data-reveal style="--delay: 100ms">
-              <span class="social-card__icon social-card__icon--tiktok" aria-hidden="true"><svg width="26" height="26"><use href="#icon-tiktok"/></svg></span>
-              <span class="social-card__body">
-                <span class="social-card__label">TikTok мамы</span>
-                <span class="social-card__handle">@daniiella5</span>
-                <span class="social-card__desc">Видео, настроение и поводы улыбнуться</span>
-              </span>
-              <span class="social-card__arrow" aria-hidden="true"><svg width="22" height="22"><use href="#icon-arrow"/></svg></span>
-            </a>
-
-            <a class="social-card" href="https://vk.ru/danusyaboiko" target="_blank" rel="noopener noreferrer" data-reveal style="--delay: 180ms">
-              <span class="social-card__icon social-card__icon--vk" aria-hidden="true">VK</span>
-              <span class="social-card__body">
-                <span class="social-card__label">ВКонтакте мамы</span>
-                <span class="social-card__handle">danusyaboiko</span>
-                <span class="social-card__desc">Личная страничка и всё самое тёплое</span>
-              </span>
-              <span class="social-card__arrow" aria-hidden="true"><svg width="22" height="22"><use href="#icon-arrow"/></svg></span>
-            </a>
-
-            <a class="social-card" href="https://youtu.be/yhfViOde1YM?si=dmmM4VB-Rc9RAEqK" target="_blank" rel="noopener noreferrer" data-reveal style="--delay: 240ms">
-              <span class="social-card__icon social-card__icon--youtube" aria-hidden="true"><svg width="26" height="26"><use href="#icon-youtube"/></svg></span>
-              <span class="social-card__body">
-                <span class="social-card__label">YouTube</span>
-                <span class="social-card__handle">Семейное видео</span>
-                <span class="social-card__desc">Смотреть на YouTube</span>
-              </span>
-              <span class="social-card__arrow" aria-hidden="true"><svg width="22" height="22"><use href="#icon-arrow"/></svg></span>
-            </a>
-
-            <p class="contact__note" data-reveal style="--delay: 300ms">Без официальностей:<br><span>пишите так, как будто мы давно знакомы.</span></p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Подвал -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__top">
-        <div class="footer__brand">
-          <a class="logo logo--footer" href="#top" aria-label="mom dragons — наверх">
-            <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="44" height="44"><use href="#icon-dragon"/></svg></span>
-            <span class="logo__text">mom <em>dragons</em></span>
-          </a>
-          <p>Семья, тепло и немного драконьего огня.</p>
-        </div>
-        <nav class="footer__nav" aria-label="Навигация в подвале">
-          <a href="#family">Семья</a>
-          <a href="#gallery">Кадры</a>
-          <a href="#video">Видео</a>
-          <a href="#brand">Mom Dragons</a>
-          <a href="#contact">Контакты</a>
-        </nav>
-        <a class="footer__up" href="#top" aria-label="Наверх">
-          <svg width="22" height="22" aria-hidden="true" style="transform: rotate(-90deg)"><use href="#icon-arrow"/></svg>
-        </a>
-      </div>
-      <div class="footer__bottom">
-        <p>© <span id="year">2026</span> mom dragons. Все права защищены любовью.</p>
-        <p>Сделано с душой · для своих</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Лайтбокс -->
-  <dialog class="lightbox" id="lightbox" aria-labelledby="lightboxTitle">
-    <button class="lightbox__close" type="button" aria-label="Закрыть просмотр">
-      <svg width="24" height="24" aria-hidden="true"><use href="#icon-close"/></svg>
-    </button>
-    <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Предыдущее фото">
-      <svg width="26" height="26" aria-hidden="true"><use href="#icon-chevron-left"/></svg>
-    </button>
-    <figure class="lightbox__figure">
-      <div class="lightbox__media">
-        <img id="lightboxImg" width="600" height="400" alt="">
-      </div>
-      <figcaption class="lightbox__caption">
-        <span class="lightbox__tag" id="lightboxTag"></span>
-        <strong id="lightboxTitle"></strong>
-        <span class="lightbox__sub" id="lightboxSub"></span>
-        <span class="lightbox__count" id="lightboxCount"></span>
-      </figcaption>
-    </figure>
-    <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Следующее фото">
-      <svg width="26" height="26" aria-hidden="true"><use href="#icon-chevron-right"/></svg>
-    </button>
-  </dialog>
-
-  <!-- Уведомление -->
-  <div class="toast" id="toast" role="status" aria-live="polite">
-    <svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg>
-    <span id="toastText"></span>
-  </div>
 </body>
 </html>
