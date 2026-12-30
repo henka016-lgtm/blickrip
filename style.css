@@ -88,6 +88,9 @@ h1 .gradient {color:var(--text);background:none;padding-bottom:.18em;margin-bott
 .button {gap:.72rem;justify-content:center;min-height:3.65rem;border-radius:100px;padding:.9rem 1.7rem;font-size:1.04rem;font-weight:800;letter-spacing:-.018em;line-height:1.2}
 .primary {background:linear-gradient(102deg,#919bff,#bdb5ff);color:#101126;box-shadow:inset 0 1px 0 #ffffff45,0 5px 28px #6562ff24}
 .primary .icon {width:1.21rem;height:1.21rem}
+.launch-note {display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .6rem;margin-top:1rem;font-size:.88rem;line-height:1.5;color:#e0dffc}
+.intro .launch-note {justify-content:center}
+.launch-note strong {padding:.19rem .46rem;border-radius:.36rem;color:#c3c6ff;background:#949bff24;letter-spacing:.055em;font-size:.68rem;font-weight:800}
 .secondary {border:1px solid #515176;color:var(--text);background:#161628e6}
 .secondary .icon {color:#cacedf}
 .block {padding-block:clamp(4.25rem,7.5vw,7.8rem)}
