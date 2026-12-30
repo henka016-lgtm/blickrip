@@ -1,87 +1,210 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#eee9fc">
-<meta name="description" content="Скачать Blick для DDNet на Windows x64. Лаунчер, клиент с пресетом Lilac и локальный сервер в одном ZIP.">
-<title>Blick — клиент для DDNet</title>
-<link rel="icon" href="blick_logo.png">
-<link rel="preload" as="image" href="duck.png">
-<link rel="stylesheet" href="style.css">
-<script defer src="release.js"></script>
-<script defer src="app.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blick — клиент для DDNet</title>
+  <meta name="theme-color" content="#0b0b13">
+  <meta name="description" content="Скачай клиент Blick для DDNet. Крылья, орбита, кагуне и четыре готовых конфига. Посмотри все разделы меню и скриншоты из игры.">
+  <meta property="og:title" content="Blick — клиент для DDNet">
+  <meta property="og:description" content="Настрой своего Tee, графику и интерфейс. Четыре готовых стиля в комплекте.">
+  <meta property="og:image" content="https://blick.rip/shots/visuals.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="blick_logo.png">
+  <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=79876da8ff">
+  <script defer src="app.js?v=db2052f0ca"></script>
 </head>
-<body>
-<aside id="island" hidden>
-  <div class="capsule">
-    <svg class="success" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M8 20.5 16.5 29 32 11" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>
-    <div class="message">
-      <img width="38" height="38" src="blick_logo.png" alt="">
-      <div><strong role="status" aria-live="polite"></strong><small>Blick</small></div>
-      <div class="meter" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" pathLength="100"/></svg><span></span></div>
-      <button class="retry" hidden data-en="Retry">Повторить</button>
-    </div>
-  </div>
-</aside>
-<header id="top">
-  <nav class="wrap">
-    <a class="brand" href="#top"><img src="blick_logo.png" width="46" height="46" alt="">blick<span>.rip</span></a>
-    <div class="links">
-      <a href="#gallery" data-en="Gallery">Галерея</a>
+<body id="top">
+<svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 4.2 10.2 3v8.1H1zm10.7-1.4L23 1.2v9.9H11.7zM1 12.6h9.2v8.3L1 19.6zm10.7 0H23v10.2l-11.3-1.6z"/></symbol>
+  <symbol id="telegram" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.9 3.15c.45.37.36 1.12.26 1.88l-3.1 14.56c-.25 1.25-.99 1.66-2.04 1.11l-6.17-4.42c-1.3-.89-.73-1.59.02-2.28l6.11-5.73c.3-.28.35-.74-.34-.34l-8.63 5.45c-.69.44-1.05.52-2.03.22l-4.4-1.39c-1.04-.34-1.1-1.12.3-1.71L19.86 3.2c.81-.32 1.57-.45 2.04-.05Z"/></symbol>
+  <symbol id="images" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.7" cy="9.2" r="1.5"/><path d="m3.4 17 4.4-3.5a1.8 1.8 0 0 1 2.3 0l1.9 1.6 3.8-4a1.8 1.8 0 0 1 2.5 0l2.7 2.5"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+  <symbol id="cog" viewBox="0 0 24 24"><path d="M9.6 3.5 10 2h4l.4 1.5.6 1.1 1.9.9 2.6-.4 2 3.6-1.8 1.8v3l1.8 1.8-2 3.6-2.6-.4-1.9.9-1 2.6h-4l-1-2.6-1.9-.9-2.6.4-2-3.6 1.8-1.8v-3L2.5 8.7l2-3.6 2.6.4L9 4.6Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+  <symbol id="bolt" viewBox="0 0 24 24"><path d="m14.5 2-11 12h7L9 22 20.5 9h-7.4Z"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M2.5 7.5V6a2 2 0 0 1 2-2h5l2 2.7h8a2 2 0 0 1 2 2V10M3 18l-.5-10"/><path d="M2.8 17.4 5.3 11a2 2 0 0 1 1.9-1.3h13c1.2 0 1.7 1 1.4 2.2l-2.1 6.2a2.5 2.5 0 0 1-2.4 1.8H4.6a1.9 1.9 0 0 1-1.8-2.5Z"/></symbol>
+  <symbol id="zoom" viewBox="0 0 24 24"><path d="M3 9V4a1 1 0 0 1 1-1h5m6 0h5a1 1 0 0 1 1 1v5m0 6v5a1 1 0 0 1-1 1h-5m-6 0H4a1 1 0 0 1-1-1v-5"/></symbol>
+  <symbol id="keys" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M5.5 9h.1m3.1 0h.1m3.1 0h.1m3.1 0h.1m3.1 0h.1m-12.9 3h.1m3.1 0h.1m3.1 0h.1m3.1 0h.1m3.1 0h.1M8 15.3h8"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.6"/><path d="M15.5 5v-.3c0-1-.8-1.7-1.8-1.7H5.4A2.4 2.4 0 0 0 3 5.4v8.1a2 2 0 0 0 2 2"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+  <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="server-icon" viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="7" rx="2"/><rect x="2.5" y="14" width="19" height="7" rx="2"/><path d="M6 6.5h.4m-.4 11h.4m8-11H18m-3.6 11H18"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="17" rx="3"/><path d="M10.5 8.5v7l5.5-3.5Z"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3 8.8 8 11 5-2.2 8-6 8-11V5l-8-3Z"/><path d="m8.7 11.7 2.4 2.5 4.6-5"/></symbol>
+  <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+  <symbol id="pixel-star" viewBox="0 0 13 13"><path d="M6 0h1v3h1v2h2v1h3v1h-3v1H8v2H7v3H6v-3H5V8H3V7H0V6h3V5h2V3h1z" stroke="none" fill="currentColor"/></symbol>
+</svg>
+<a class="skip" href="#gallery" data-en="Skip to the client menu">К меню клиента</a>
+<header class="site-header">
+  <nav class="wrap" aria-label="Основная навигация" data-label="Main navigation">
+    <a class="brand" href="#top" aria-label="Blick.rip"><img src="assets/tee.svg" width="38" height="36" alt=""><span>blick<span class="tld">.rip</span></span></a>
+    <div class="nav-links">
+      <a href="#gallery" data-en="Client menu">Меню клиента</a>
+      <a href="#visuals" data-en="Effects">Визуалы</a>
       <a href="#install" data-en="Installation">Установка</a>
       <a href="#server" data-en="Server">Сервер</a>
     </div>
-    <div class="lang" role="group" aria-label="Язык / Language"><button lang="ru" aria-pressed="true">RU</button><button lang="en" aria-pressed="false">EN</button></div>
+    <div class="tools">
+      <div class="languages" role="group" aria-label="Язык / Language">
+        <button lang="ru" aria-pressed="true" aria-label="Русский">RU</button>
+        <button lang="en" aria-pressed="false" aria-label="English">EN</button>
+      </div>
+      <a class="telegram" href="https://t.me/blick_rip" target="_blank" rel="noopener noreferrer" aria-label="Telegram · @blick_rip"><svg class="icon" aria-hidden="true"><use href="#telegram"/></svg><span>Telegram</span></a>
+    </div>
   </nav>
 </header>
 <main>
-<section class="hero">
-  <div class="landscape" aria-hidden="true">
-    <canvas></canvas>
-    <div class="forest"><div class="branch"></div></div>
-    <div class="petals"></div>
-  </div>
-  <div class="wrap intro">
-    <h1>Blick<span data-en="for DDNet">для DDNet</span></h1>
-    <p data-en="Customize the sky, effects and interface. Play online or practice on your own server.">Настрой небо, эффекты и интерфейс под себя. Играй онлайн или тренируйся на своём сервере.</p>
-    <div class="actions">
-      <button class="download"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M1 4l9-1.3v8.5H1zm10.5-1.5L23 1v10.2H11.5zM1 12.7h9v8.6L1 20zm10.5 0H23V23l-11.5-1.5z"/></svg><span data-en="Download Blick">Скачать Blick</span></button>
-      <a class="gallery-link" href="#gallery"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="9" cy="10" r="1.5"/><path d="m4 18 4-4 3 2 5-5 5 5"/></svg><span data-en="Screenshots">Скриншоты</span></a>
+  <section class="hero" aria-labelledby="title">
+    <div class="sky" aria-hidden="true">
+      <div class="tiles"></div>
+      <div class="scene">
+        <img class="hills" src="assets/mosaic.svg" width="1440" height="480" alt="">
+        <img class="angel" src="assets/wings.svg" width="47" height="30" alt="">
+        <img class="kitty" src="assets/orbit.svg" width="42" height="34" alt="">
+        <svg class="icon star s1" aria-hidden="true"><use href="#pixel-star"/></svg><svg class="icon star s2" aria-hidden="true"><use href="#pixel-star"/></svg><svg class="icon star s3" aria-hidden="true"><use href="#pixel-star"/></svg><svg class="icon star s4" aria-hidden="true"><use href="#pixel-star"/></svg><svg class="icon star s5" aria-hidden="true"><use href="#pixel-star"/></svg><svg class="icon star s6" aria-hidden="true"><use href="#pixel-star"/></svg>
+      </div>
     </div>
-
-  </div>
-</section>
-<section class="wrap block" id="gallery">
-  <h2 data-en="Inside Blick">Blick в игре</h2>
-  <div class="tabs" role="group" aria-label="Галерея / Gallery">
-    <button aria-pressed="true" data-en="Wings">Крылья</button><button aria-pressed="false" data-en="Palette">Палитра</button><button aria-pressed="false" data-en="Aurora">Сияние</button><button aria-pressed="false" data-en="Weather">Погода</button><button aria-pressed="false" data-en="Kagune">Кагуне</button>
-  </div>
-  <button class="photo" aria-label="Увеличить скриншот" data-label="Enlarge screenshot">
-    <img width="1920" height="1080" src="wings.png" alt="Белые крылья и светящийся след над картой Tsunami" loading="lazy">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>
-  </button>
-  <p class="caption" aria-live="polite"></p>
-</section>
-<section class="wrap guide block" id="install">
-  <div>
-    <div class="nest"><button class="duck" aria-label="Поприветствовать уточку" data-label="Say hello to the duck"><img src="duck.png" alt="" draggable="false"></button></div>
-    <h2 data-en="Getting started">Как запустить</h2>
-    <button class="download"><span data-en="Download Blick">Скачать Blick</span></button>
-
-  </div>
-  <div class="steps">
-    <article><h3 data-en="Client and launcher">Клиент и лаунчер</h3><p data-en="Extract the entire ZIP to a writable folder. Launch Blick.exe to choose a graphics backend or open DDNet.exe directly.">Распакуй ZIP целиком в папку с правом записи. Запусти Blick.exe для выбора рендера или открой DDNet.exe напрямую.</p></article>
-    <article><h3 data-en="Lilac preset">Пресет Lilac</h3><p data-en="Press Insert in the game to customize the effects. The original Lilac look is saved in slot 01 under Render → Presets.">Нажми Insert в игре, чтобы настроить эффекты. Исходный вид Lilac сохранён в слоте 01 в разделе «Графика → Пресеты».</p></article>
-    <article id="server"><h3 data-en="Local server">Локальный сервер</h3><p data-en="Start DDNet-Server.exe, leave its window open and connect to 127.0.0.1:8303 in the client. The Tutorial map runs on this PC only.">Запусти DDNet-Server.exe, оставь окно открытым и подключись в клиенте к 127.0.0.1:8303. Карта Tutorial будет доступна только на этом компьютере.</p></article>
-  </div>
-</section>
+    <div class="intro wrap">
+      <h1 id="title"><span class="headline">Bl<span class="point">i</span>ck</span><br><span class="gradient" data-en="for DDNet">для DDNet</span></h1>
+      <p data-en="Customize your Tee, the weather and your HUD. Four ready-to-use looks included.">Настрой своего Tee, погоду и интерфейс. Четыре готовых стиля уже внутри.</p>
+      <div class="actions">
+        <a class="button primary" download="Blick-Windows-x64.zip" href="download/Blick-Windows-x64.zip"><svg class="icon" aria-hidden="true"><use href="#windows"/></svg><span data-en="Download Blick">Скачать Blick</span></a>
+        <a class="button secondary" href="#gallery"><svg class="icon" aria-hidden="true"><use href="#images"/></svg><span data-en="Screenshots">Скриншоты</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap block gallery" id="gallery" aria-labelledby="menu-title">
+    <div class="heading">
+      <h2 id="menu-title"><span data-en="Client ">Меню </span><span class="gradient" data-en="menu">клиента</span></h2>
+      <p class="key-hint"><svg class="icon" aria-hidden="true"><use href="#keys"/></svg><span data-en="Open in game">Открыть в игре</span> <kbd>Insert</kbd></p>
+    </div>
+    <div class="categories" role="group" aria-label="Категории меню" data-label="Menu categories">
+      <button data-page="0" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#eye"/></svg><span data-en="Visuals">Визуальные эффекты</span></button>
+      <button data-page="1" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#layers"/></svg><span data-en="Render">Графика</span></button>
+      <button data-page="2" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#cog"/></svg><span data-en="Utility">Утилиты</span></button>
+      <button data-page="3" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#bolt"/></svg><span data-en="Combat">Атака</span></button>
+      <button data-page="4" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg><span data-en="Configs">Конфиги</span></button>
+    </div>
+    <figure class="viewer">
+      <button class="shot showcase" data-open="0" aria-label="Увеличить снимок меню" data-label="Enlarge menu screenshot">
+        <img src="shots/visuals.png" width="1920" height="1080" alt="Крылья и нимб на Tee рядом с настройками визуальных эффектов">
+        <span class="enlarge"><svg class="icon" aria-hidden="true"><use href="#zoom"/></svg></span>
+      </button>
+      <figcaption>
+        <div aria-live="polite" aria-atomic="true">
+          <h3 id="photo-title">Крылья и нимб</h3>
+          <p id="photo-info">Настрой размах крыльев, силу свечения и скорость взмахов.</p>
+        </div>
+        <div class="menu-nav">
+          <button type="button" class="round" data-step="-1" aria-label="Предыдущая категория" data-label="Previous category"><svg class="icon" aria-hidden="true"><use href="#prev"/></svg></button>
+          <button type="button" class="round" data-step="1" aria-label="Следующая категория" data-label="Next category"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+        </div>
+      </figcaption>
+    </figure>
+    <details class="index">
+      <summary><svg class="icon" aria-hidden="true"><use href="#tune"/></svg><span id="feature-label">Все настройки раздела</span><svg class="icon expand" aria-hidden="true"><use href="#plus"/></svg></summary>
+      <ul id="features"></ul>
+    </details>
+  </section>
+  <section class="wrap block looks" id="visuals" aria-labelledby="effects-title">
+    <div class="heading">
+      <h2 id="effects-title"><span data-en="Effects on ">Визуалы на </span><span class="gradient">Tee</span></h2>
+      <p class="key-hint"><svg class="icon" aria-hidden="true"><use href="#folder"/></svg><span data-en="Included in Configs">Доступны в «Конфигах»</span></p>
+    </div>
+    <div class="effects">
+      <button class="shot effect" data-open="5" aria-label="Увеличить · Luna · Крылья и нимб" data-label="Enlarge · Luna · Wings and halo">
+        <img src="shots/luna.png" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+        <span class="enlarge"><svg class="icon" aria-hidden="true"><use href="#zoom"/></svg></span>
+        <span class="look-title">Luna</span>
+        <span class="look-sub" data-en="Wings and halo">Крылья и нимб</span>
+      </button>
+      <button class="shot effect" data-open="6" aria-label="Увеличить · Frost · Аура и орбита" data-label="Enlarge · Frost · Aura and orbit">
+        <img src="shots/frost.png" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+        <span class="enlarge"><svg class="icon" aria-hidden="true"><use href="#zoom"/></svg></span>
+        <span class="look-title">Frost</span>
+        <span class="look-sub" data-en="Aura and orbit">Аура и орбита</span>
+      </button>
+      <button class="shot effect" data-open="7" aria-label="Увеличить · Ember · Красное кагуне" data-label="Enlarge · Ember · Red kagune">
+        <img src="shots/ember.png" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+        <span class="enlarge"><svg class="icon" aria-hidden="true"><use href="#zoom"/></svg></span>
+        <span class="look-title">Ember</span>
+        <span class="look-sub" data-en="Red kagune">Красное кагуне</span>
+      </button>
+      <button class="shot effect" data-open="3" aria-label="Увеличить · Jade · Лоза и корона" data-label="Enlarge · Jade · Vines and crown">
+        <img src="shots/combat.png" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+        <span class="enlarge"><svg class="icon" aria-hidden="true"><use href="#zoom"/></svg></span>
+        <span class="look-title">Jade</span>
+        <span class="look-sub" data-en="Vines and crown">Лоза и корона</span>
+      </button>
+    </div>
+  </section>
+  <section class="setup" id="install" aria-labelledby="install-title">
+    <div class="wrap block setup-grid">
+      <div class="get">
+        <img class="printed" src="assets/halftone.svg" width="176" height="112" alt="" loading="lazy">
+        <h2 id="install-title"><span data-en="Install ">Установка </span><span class="gradient">Blick</span></h2>
+        <a class="button primary" download="Blick-Windows-x64.zip" href="download/Blick-Windows-x64.zip"><svg class="icon" aria-hidden="true"><use href="#windows"/></svg><span data-en="Download Blick">Скачать Blick</span></a>
+        <a class="checksum" href="download/Blick-Windows-x64.zip.sha256" download><svg class="icon" aria-hidden="true"><use href="#shield"/></svg><span data-en="Checksum · SHA-256">Контрольная сумма · SHA-256</span></a>
+      </div>
+      <div class="steps">
+        <article>
+          <svg class="icon" aria-hidden="true"><use href="#box"/></svg>
+          <div><h3 data-en="Extract the ZIP">Распакуй архив</h3>
+          <p data-en="Extract the whole Blick folder to a writable location. When updating, back up your old profile folder first.">Извлеки папку Blick целиком. Перед обновлением сохрани копию папки profile.</p></div>
+        </article>
+        <article>
+          <svg class="icon" aria-hidden="true"><use href="#play"/></svg>
+          <div><h3 data-en="Launch Blick.exe">Запусти Blick.exe</h3>
+          <p data-en="Choose Vulkan or OpenGL in the launcher. You can also start DDNet.exe directly.">Выбери Vulkan или OpenGL. Для запуска без лаунчера открой DDNet.exe.</p></div>
+        </article>
+        <article>
+          <svg class="icon" aria-hidden="true"><use href="#keys"/></svg>
+          <div><h3 data-en="Press Insert in game">Нажми Insert в игре</h3>
+          <p data-en="Open the folder above your avatar. Load one of the four looks or create your own.">Открой папку над аватаром и загрузи один из четырёх конфигов или создай свой.</p></div>
+        </article>
+        <article id="server">
+          <svg class="icon" aria-hidden="true"><use href="#server-icon"/></svg>
+          <div><h3 data-en="Local server">Локальный сервер</h3>
+          <p data-en="Run DDNet-Server.exe and keep its window open. Connect to the address below to play Tutorial on this PC.">Запусти DDNet-Server.exe и подключись к карте Tutorial по этому адресу.</p>
+          <button class="address" data-copy="127.0.0.1:8303" aria-label="Скопировать адрес сервера" data-label="Copy server address"><code>127.0.0.1:8303</code><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button>
+          <span class="copy-status" role="status"></span></div>
+        </article>
+      </div>
+    </div>
+  </section>
 </main>
-<footer class="wrap"><a class="brand" href="#top"><img src="blick_logo.png" width="34" height="34" alt="">blick<span>.rip</span></a></footer>
-<dialog><button class="close" aria-label="Закрыть" data-label="Close">×</button><img alt=""><p></p></dialog>
-</body></html>
-
-
-
-
-
+<footer>
+  <div class="wrap footer-main">
+    <a class="brand" href="#top" aria-label="Blick.rip"><img src="assets/tee.svg" width="38" height="36" alt=""><span>blick<span class="tld">.rip</span></span></a>
+    <div class="credits"><span>desing by <a href="https://t.me/xehku_network" target="_blank" rel="noopener noreferrer">henkov1ch</a></span>
+      <img src="assets/heart.svg" width="21" height="19" alt="">
+      <span>client by <a href="https://t.me/xehku_network" target="_blank" rel="noopener noreferrer">henkov1ch</a></span>
+    </div>
+    <a class="contact" href="https://t.me/xehku_network" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#telegram"/></svg>@xehku_network</a>
+  </div>
+  <p class="wrap legal" data-en="Blick is an independent client based on TClient. We are not affiliated with the Teeworlds or DDNet teams.">Blick — независимый клиент. Мы не связаны с разработчиками Teeworlds и DDNet.</p>
+</footer>
+<dialog id="lightbox" aria-labelledby="large-title">
+  <div class="lightbox-inner">
+    <div class="viewer-head">
+      <p id="large-title" aria-live="polite"></p>
+      <button class="round close" aria-label="Закрыть" data-label="Close" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="zoom-area"><img id="large-photo" alt="" width="1920" height="1080"></div>
+    <div class="viewer-foot">
+      <button class="round" data-slide="-1" aria-label="Предыдущий снимок" data-label="Previous image"><svg class="icon" aria-hidden="true"><use href="#prev"/></svg></button>
+      <span id="count"></span>
+      <button class="round" data-slide="1" aria-label="Следующий снимок" data-label="Next image"><svg class="icon" aria-hidden="true"><use href="#next"/></svg></button>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>
