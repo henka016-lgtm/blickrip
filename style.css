@@ -90,7 +90,12 @@ h1 .gradient {color:var(--text);background:none;padding-bottom:.18em;margin-bott
 .primary .icon {width:1.21rem;height:1.21rem}
 .launch-note {display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .6rem;margin-top:1rem;font-size:.88rem;line-height:1.5;color:#e0dffc}
 .intro .launch-note {justify-content:center}
-.launch-note strong {padding:.19rem .46rem;border-radius:.36rem;color:#c3c6ff;background:#949bff24;letter-spacing:.055em;font-size:.68rem;font-weight:800}
+.launch-note strong {position:relative;margin-left:30px;padding:.19rem .46rem;border-radius:.36rem;color:#c3c6ff;background:#949bff24;letter-spacing:.055em;font-size:.68rem;font-weight:800}
+.launch-note strong::before {
+  content:"";position:absolute;right:calc(100% + 8px);top:calc(50% - 9px);width:22px;height:18px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 9'%3E%3Cpath fill='%23ff505b' d='M0 3H7V2H6V1H5V0H8V1H9V2H10V3H11V6H10V7H9V8H8V9H5V8H6V7H7V6H0Z'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+@media(max-width:359px) {.launch-note {font-size:.8rem;column-gap:.4rem}}
 .secondary {border:1px solid #515176;color:var(--text);background:#161628e6}
 .secondary .icon {color:#cacedf}
 .block {padding-block:clamp(4.25rem,7.5vw,7.8rem)}
